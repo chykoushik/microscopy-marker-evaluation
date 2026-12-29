@@ -1,0 +1,54 @@
+﻿{
+  "external_root": "../perturbation-witness",
+  "marker": "outputs/results/*_missing_marker_v1",
+  "images": "outputs/results/*_image_editing_feasibility_v1",
+  "seed": 719,
+  "original_draws": 10000,
+  "draws": 200000,
+  "original_families": {
+    "marker": 12,
+    "NF": 24,
+    "GAMMA": 40
+  },
+  "families": "Bonferroni within each population, endpoint and estimator across all non-area configurations and both discrimination metrics. Joint transfer comparator family per direction and endpoint. Area bands jointly across both bands. Count errors jointly across models and metrics. Correlations descriptive marginal intervals.",
+  "density_quantile": 0.95,
+  "bands": "training median",
+  "residual": "quadratic log area, ordinary least squares",
+  "models": {
+    "forest": {
+      "n_estimators": 150,
+      "max_depth": 8,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced",
+      "n_jobs": 4
+    },
+    "boosting": {
+      "max_iter": 150,
+      "max_leaf_nodes": 7,
+      "l2_regularization": 1
+    },
+    "logistic": {
+      "C": 0.3,
+      "class_weight": "balanced",
+      "max_iter": 1500
+    }
+  },
+  "features": [
+    "area",
+    "geometry",
+    "intensity",
+    "texture",
+    "structural",
+    "area_geometry",
+    "area_intensity",
+    "area_texture",
+    "area_structural",
+    "without_area",
+    "without_size",
+    "area_residual",
+    "complete"
+  ],
+  "ledger": "outputs/results/*_novel_method_sprint_v1/TNBC_DOWNLOAD_LEDGER.csv",
+  "cells": ".cache/downloads/*_novel_method_sprint_v1/tnbc_cells",
+  "calibration": "outputs/results/*_gammah2ax_failure_test_v1"
+}

@@ -1,0 +1,6 @@
+endpoint,measurement,operator,threshold,definition
+NF,log nuclear to cytoplasmic ratio,>,0.7172839756746299,training control 95th percentile
+GAMMA,normalized nuclear mean,>,0.08792503073405321,training control 95th percentile
+spots,Cy3 spot count,>,19.0,MDA231
+spots,Cy3 spot count,>,21.0,MDA468
+density,spots per stored area unit,>,0.009907836772548112,training 95th percentile

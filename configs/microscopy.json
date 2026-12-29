@@ -1,0 +1,19 @@
+﻿{
+  "corruption": "outputs/results/*_rgme_v1",
+  "losses": [
+    "foreground",
+    "nuclear"
+  ],
+  "foreground": "per crop cell MAE normalized by foreground count",
+  "nuclear": "original weighted L1 plus absolute error of mean nuclear intensity, coefficient 1",
+  "seeds": [
+    200,
+    201
+  ],
+  "epochs": 24,
+  "lr": 0.001,
+  "batch": 32,
+  "selection": "minimum validation whole-image MAE, average selected seed outputs",
+  "families": "Per split: two losses times five measures; separate NF direct scores and matched direct scores versus full reconstruction across both ranking metrics (per eligibility set); corruption versus augmented RF and paired changes jointly within each split and condition over methods and metrics. Correlations descriptive.",
+  "segmentation": "Gaussian sigma 1 then Otsu DAPI connected component at registered crop center; no overlap-based selection. Minimum 30 pixels. Failed measurements use training medians. Boundary intervention dilates the relevant initial mask. No full-field resegmentation."
+}

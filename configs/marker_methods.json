@@ -1,0 +1,21 @@
+﻿{
+  "MMSL": {
+    "input": "DAPI and Cy5 object descriptors. Training median/IQR, clipping to +/-12, separate 24-component PCA, variance scaling floor 0.1 and clipping to +/-8. One nonempty mask sampled per minibatch.",
+    "network": "Channel 24 to 16 GELU, multiply by mask, concatenate both pieces and mask, 34 to 32 GELU dropout 0.1 to 16. Eight learned prototypes. Softmax over negative mean squared distance divided by 0.2. Sum last four probabilities for high state.",
+    "objective": "Equal-well binary cross entropy with positive prevalence weighting. Add 0.2 times mean squared probability shift under half a centered same-context control shift. Add 0.2 times mean squared Frobenius difference between masked and full Q-transpose Q divided by fragment size. Q is the row-normalized four same-class assignments per well and class in the minibatch.",
+    "fit": "AdamW lr 0.002 weight decay 0.01, gradient norm clip 10, 40 epochs, batches up to 256, seed 719."
+  },
+  "count_tail": {
+    "input": "Same channel PCA and mask. Flatten masked PCA coordinates, append mask. Hidden width chosen from 8 through 159 to match prototype parameter count, GELU, dropout 0.1, linear 16 GELU, three outputs.",
+    "objective": "Equal-well negative log likelihood. Mean mu and shape r are softplus plus 0.001, structural zero probability pi is sigmoid. P(0)=pi+(1-pi)*NB(0); P(k>0)=(1-pi)*NB(k) for the corresponding mass. NB success probability r/(r+mu). Same optimizer and epoch count as MMSL.",
+    "score": "(1-pi) times NB survival probability above historical line cutoff, or source cutoff in sensitivity comparisons."
+  },
+  "marker_evaluation": "Average eight dropout passes, clip raw scores to [1e-6,1-1e-6] before averaging, apply per-mask logistic calibration of log odds on separate source controls. Rank measured spot states within mixed wells and average wells within groups then groups equally.",
+  "RGME": {
+    "inputs": "Per DAPI and Cy5 channel: log nuclear and cytoplasmic area, nuclear x and y spread, mean, SD and 10/50/90th percentiles within each compartment. Quality: log1p(100 times Laplacian variance), fraction >=0.99, image SD. Standardize on clean training cells, minimum SD .001, clip at +/-12.",
+    "network": "Separate 14 to 16 ReLU encoders. Gate 19 to 12 tanh to 1 from encoding and quality. Divide sigmoid output by sum plus 1e-6. Weighted sum of encodings, linear scalar head, sigmoid. Ordinary attention uses softmax. Gates are not supervised quality labels.",
+    "objective": "Equal-well BCE averaged over clean and one assigned corrupted view plus 0.5 times equal-well squared probability difference. No-stability drops only the last term. Full-batch Adam lr .003, 30 epochs, seeds 719/1729/2719.",
+    "evaluation": "Measured normalized nuclear Cy3 high state. Average within-well AP and AUROC over seeds and specified conditions, then eligible wells. Compare with augmented RF on the same wells. Validation selection in original experiment favored augmented boosting. Original fitted corruption parameters unavailable; use retained well records."
+  },
+  "reconstruction": "Original normalized crops, same-cell nuclear and cytoplasmic masks. NF log ratio with 0.0001 pseudocount; gamma nuclear mean. Group-resample well means; NF only three groups. New controls use full seed ensemble after validation selection. Crop segmentation uses DAPI center-connected Otsu regions after sigma 1 Gaussian smoothing. Segmentation failure means fewer than 30 pixels. Boundary dilations perturb masks instead of pixels. Mild occlusion occupies rows and columns 16..31, severe 16..47. Fixed geometry cannot assess optical measurement robustness. No cell-level inferential replicates."
+}

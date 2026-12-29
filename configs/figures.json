@@ -1,0 +1,347 @@
+{
+  "figures": {
+    "morphological_evidence": {
+      "inputs": [
+        "count_predictions.csv",
+        "marker_comparisons.csv",
+        "marker_estimates.csv",
+        "morphology_estimates.csv",
+        "within_well_associations.csv"
+      ],
+      "cohort": "Test cells for area distributions. All eligible wells for associations. Test group macro for discrimination.",
+      "legend": "Thick lines: 95% intervals. Thin extensions: family-adjusted intervals for paired differences.",
+      "dimensions_inches": [
+        7.55,
+        8.35
+      ]
+    },
+    "feature_ablation": {
+      "inputs": [
+        "morphology_estimates.csv"
+      ],
+      "cohort": "Original test groups; endpoint-specific eligibility.",
+      "legend": "Group-macro discrimination   •   Density cutoff: training 95th percentile   •   No direct size retains possible size proxies",
+      "dimensions_inches": [
+        7.55,
+        7.7
+      ]
+    },
+    "conditional_area": {
+      "inputs": [
+        "morphology_estimates.csv"
+      ],
+      "cohort": "Training-median split; group macro mixed wells within each band.",
+      "legend": "Lower band: one eligible group, points only. Upper: 95% intervals. Density: thin extensions show adjusted limits.",
+      "dimensions_inches": [
+        7.55,
+        6.0
+      ]
+    },
+    "quantitative_marker_prediction": {
+      "inputs": [
+        "count_estimates.csv",
+        "count_predictions.csv"
+      ],
+      "cohort": "Original test, all cells and wells. Same observations in all three identity plots.",
+      "legend": "Thick lines: 95% intervals. Thin extensions: family-adjusted intervals for paired differences.",
+      "dimensions_inches": [
+        7.55,
+        8.0
+      ]
+    },
+    "matched_marker_endpoints": {
+      "inputs": [
+        "common_endpoint_estimates.csv",
+        "matched_cells.csv",
+        "matched_ood_test_estimates.csv",
+        "matched_test_estimates.csv"
+      ],
+      "cohort": "All matches in scatter; endpoint-specific eligibility in prevalence; common group macro below.",
+      "legend": "Thick lines: 95% intervals. Thin extensions: family-adjusted intervals for paired differences.",
+      "dimensions_inches": [
+        7.55,
+        9.1
+      ]
+    },
+    "cell_line_transfer": {
+      "inputs": [
+        "transfer_estimates.csv"
+      ],
+      "cohort": "Source-only fits. Full channels. Target test group macro.",
+      "legend": "Cell line and acquisition plate coincide. Thick: 95% intervals. Thin: adjusted limits for paired differences.",
+      "dimensions_inches": [
+        7.55,
+        8.7
+      ]
+    },
+    "transfer_channels": {
+      "inputs": [
+        "transfer_estimates.csv"
+      ],
+      "cohort": "Separate directions and thresholds.",
+      "legend": "10: DAPI only     01: structural only     11: both channels     •     Group-macro discrimination",
+      "dimensions_inches": [
+        7.55,
+        8.8
+      ]
+    },
+    "transfer_features": {
+      "inputs": [
+        "MDA231_to_MDA468_estimates.csv",
+        "MDA468_to_MDA231_estimates.csv",
+        "transfer_estimates.csv"
+      ],
+      "cohort": "Line labels denote source. Top and middle raw features. Bottom masked pipeline, both channels.",
+      "legend": "A: AUROC   P: AP   GB: boosting   LR: logistic   •   Bottom: masked models, thick 95% and thin adjusted intervals",
+      "dimensions_inches": [
+        7.55,
+        9.7
+      ]
+    },
+    "channel_and_calibration": {
+      "inputs": [
+        "tables/calibration.csv",
+        "tables/channel_ablation.csv",
+        "tables/component_ablation.csv"
+      ],
+      "cohort": "Top and center: test group macro. Bottom: separate well-macro calibration protocols by seed.",
+      "legend": "Original 95% paired intervals. Calibration uses separate within-plate and held-plate protocols.",
+      "dimensions_inches": [
+        7.55,
+        7.4
+      ]
+    },
+    "structural_information": {
+      "inputs": [
+        "external/NF_RECONSTRUCTIONS.npz",
+        "external/NF_cells.json",
+        "external/NF_images.npz",
+        "image_associations.csv",
+        "image_comparisons.csv",
+        "image_estimates.csv",
+        "image_scores.csv",
+        "spatial_errors.csv"
+      ],
+      "cohort": "NF, test and held line. All cells for scores, mixed wells for ranking.",
+      "legend": "Three recorded groups only   •   Descriptive resampling ranges   •   Q1 and Q3 refer to original foreground MAE",
+      "dimensions_inches": [
+        7.55,
+        10.65
+      ]
+    },
+    "fluorescence_reconstruction": {
+      "inputs": [
+        "external/GAMMA_RECONSTRUCTIONS.npz",
+        "external/GAMMA_cells.json",
+        "external/GAMMA_images.npz",
+        "image_comparisons.csv",
+        "image_estimates.csv",
+        "image_scores.csv",
+        "loss_reconstructions.npz",
+        "spatial_errors.csv",
+        "tables/endpoints.csv"
+      ],
+      "cohort": "Gamma test and held line. Original and controlled seed means. Symlog linear to .005.",
+      "legend": "Navy: measured. Dashed: marker threshold. Thick: 95% intervals. Thin: adjusted limits. Q1/Q3: foreground MAE.",
+      "dimensions_inches": [
+        7.55,
+        10.65
+      ]
+    },
+    "reconstruction_diagnostics": {
+      "inputs": [
+        "constant_loss_profile.csv",
+        "external/GAMMA_cells.json",
+        "external/GAMMA_images.npz",
+        "fluorescence_wells.csv",
+        "image_estimates.csv",
+        "image_ranges.csv",
+        "nuclear_spatial_profiles.csv",
+        "seed_discrimination.csv",
+        "spatial_errors.csv"
+      ],
+      "cohort": "Gamma train and evaluation wells; arithmetic seed means. SD and P99 within nuclei.",
+      "legend": "Mean signal: nuclear readout. Exact zeros retained. Ranking can vary even at negligible intensity.",
+      "dimensions_inches": [
+        7.55,
+        10.0
+      ]
+    },
+    "fluorescence_prediction": {
+      "inputs": [
+        "image_comparisons.csv",
+        "image_estimates.csv"
+      ],
+      "cohort": "Matched fluorescence labels, well macro. Common requires both endpoints mixed.",
+      "legend": "n = eligible cells   •   Common: mixed wells for both endpoints   •   Thick: 95% intervals   •   Thin: adjusted limits",
+      "dimensions_inches": [
+        7.55,
+        9.7
+      ]
+    },
+    "corruption_robustness": {
+      "inputs": [
+        "corruption_pairs.csv",
+        "corruption_summary.csv"
+      ],
+      "cohort": "Well macro AP; seeds then conditions within wells. Fixed and crop refer to original and resegmented masks.",
+      "legend": "Thick: 95% intervals. Thin: adjusted limits. Drop: dropout. Sat.: saturation. Occl.: occlusion. Mask: dilation.",
+      "dimensions_inches": [
+        7.55,
+        10.5
+      ]
+    },
+    "corruption_conditions": {
+      "inputs": [
+        "corruption_summary.csv"
+      ],
+      "cohort": "All methods and individual conditions.",
+      "legend": "1: mild     2: severe     •     Fixed: original mask     Crop: recalculated mask     •     Both panels use the same scale",
+      "dimensions_inches": [
+        7.55,
+        9.4
+      ]
+    },
+    "segmentation_robustness": {
+      "inputs": [
+        "corruption_summary.csv",
+        "crop_coverage.csv",
+        "crop_measurements.json",
+        "crop_scores.csv",
+        "external/GAMMA_cells.json",
+        "external/GAMMA_images.npz",
+        "mask_pairs.csv"
+      ],
+      "cohort": "First lexical eligible DAPI ID per split with blur success and both severe failures. Training imputation retained.",
+      "legend": "Crop segmentation with imputation   •   1: mild, 2: severe   •   Thick: 95% intervals. Thin: adjusted limits.",
+      "dimensions_inches": [
+        7.55,
+        10.0
+      ]
+    },
+    "channel_weighting": {
+      "inputs": [
+        "tables/gate_measurements.csv"
+      ],
+      "cohort": "Mean stored diagnostics across seeds, excluding shared boundary distortions from channel-specific gate comparisons.",
+      "legend": "Top: mean channel weight. Bottom: mean absolute probability change after blurring the indicated channel.",
+      "dimensions_inches": [
+        7.55,
+        6.0
+      ]
+    },
+    "well_discrimination": {
+      "inputs": [
+        "image_scores.csv"
+      ],
+      "cohort": "All NF test scores and eligible mixed gamma wells.",
+      "legend": "Bottom: purple = original U-Net, red = nuclear consistency, green = structural copy.",
+      "dimensions_inches": [
+        7.55,
+        6.6
+      ]
+    }
+  },
+  "examples": [
+    {
+      "assay": "NF",
+      "id": "22_lines_untreated_200145426:C13:object12",
+      "role": "test",
+      "state": 0,
+      "quantile": 0.25,
+      "mae": "0.050221215933561325"
+    },
+    {
+      "assay": "NF",
+      "id": "22_lines_TNF_1h_200145914:C13:object7",
+      "role": "test",
+      "state": 1,
+      "quantile": 0.75,
+      "mae": "0.12608453631401062"
+    },
+    {
+      "assay": "NF",
+      "id": "22_lines_untreated_200145426:O21:object68",
+      "role": "ood_test",
+      "state": 0,
+      "quantile": 0.75,
+      "mae": "0.10168764740228653"
+    },
+    {
+      "assay": "NF",
+      "id": "22_lines_TNF_1h_200145914:J21:object133",
+      "role": "ood_test",
+      "state": 1,
+      "quantile": 0.25,
+      "mae": "0.1091340109705925"
+    },
+    {
+      "assay": "GAMMA",
+      "id": "MDA231:F19:object18",
+      "role": "test",
+      "state": 0,
+      "quantile": 0.25,
+      "mae": "0.015353989787399769"
+    },
+    {
+      "assay": "GAMMA",
+      "id": "MDA231:E16:object85",
+      "role": "test",
+      "state": 1,
+      "quantile": 0.75,
+      "mae": "0.059001702815294266"
+    },
+    {
+      "assay": "GAMMA",
+      "id": "MDA468:C15:object34",
+      "role": "ood_test",
+      "state": 0,
+      "quantile": 0.75,
+      "mae": "0.028097843751311302"
+    },
+    {
+      "assay": "GAMMA",
+      "id": "MDA468:H03:object58",
+      "role": "ood_test",
+      "state": 1,
+      "quantile": 0.25,
+      "mae": "0.05364322289824486"
+    },
+    {
+      "assay": "GAMMA",
+      "role": "test",
+      "id": "MDA231:A05:object10",
+      "seed": 719,
+      "channel": "DAPI"
+    },
+    {
+      "assay": "GAMMA",
+      "role": "ood_test",
+      "id": "MDA468:A01:object102",
+      "seed": 719,
+      "channel": "DAPI"
+    }
+  ],
+  "font": "DejaVu Sans",
+  "palette": [
+    "#cd620e",
+    "#1966a0",
+    "#00856c",
+    "#8355a0",
+    "#637681",
+    "#bd405c",
+    "#173954"
+  ],
+  "dpi": 600,
+  "pdf_fonttype": 42,
+  "scale": "Shared linear 0 to 1 for image panels. Exact zeros retained.",
+  "selection": "MAE ordered within split and state, ID tie break. Ordinary low and held high Q1, others Q3. First archived corruption seed, lexical first DAPI ID with clean and blur success and dropout and occlusion failure.",
+  "metrics": {
+    "AUROC": "ROC area",
+    "AP": "Average precision",
+    "MAE": "Mean absolute error",
+    "SSIM": "Structural similarity"
+  },
+  "statistics": "See analysis.json and microscopy.json for families. Outer limits where shown are Bonferroni adjusted. NF ranges descriptive only. Endpoints in results/tables/endpoints.csv.",
+  "sources": "Paths relative to results. external/ denotes images asset directory. Tables retain source stems."
+}

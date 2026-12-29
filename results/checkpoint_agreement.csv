@@ -1,0 +1,9 @@
+assay,kind,max_error,fraction_different
+NF,reconstruction,0.0,0.0
+NF,dapi,0.0,0.0
+NF,structural,0.0,0.0
+GAMMA,reconstruction,0.0,0.0
+GAMMA,dapi,0.0,0.0
+GAMMA,structural,0.0,0.0
+GAMMA,foreground,0.0,0.0
+GAMMA,nuclear,0.0,0.0

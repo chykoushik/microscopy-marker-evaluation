@@ -1,0 +1,14 @@
+assay,split,cells,wells,groups,positive
+spots,reference,1347,20,20,59
+spots,train,2178,36,24,101
+spots,validation,1121,21,16,48
+spots,calibration,746,8,8,19
+spots,test,3058,46,31,128
+NF,train,971,44,6,160
+NF,validation,312,15,2,54
+NF,test,400,21,3,35
+NF,ood_test,288,12,3,82
+GAMMA,train,374,17,17,28
+GAMMA,validation,220,10,10,13
+GAMMA,test,600,25,25,58
+GAMMA,ood_test,452,19,19,114
