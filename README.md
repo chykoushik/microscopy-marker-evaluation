@@ -107,23 +107,3 @@ python -B scripts/microscopy_evaluation.py fit-crops
 Fitting is separate. The marker script accepts `fit-morphology` for raw features, counts and raw transfer, or `fit-transfer` for the masked models. The microscopy script accepts `fit-losses` and `fit-crops`. The optional NF logistic fit uses `python -B src/reconstruction.py --fit-morphology`. None is needed for tables or figures.
 
 For paired estimates use the named reference, subset, source and draw count together. Marker metrics weight recorded groups equally. Reconstruction and corruption metrics weight eligible wells equally. Empty limits indicate missing information. An interval crossing zero leaves the direction uncertain.
-
-Add the following section to the README.md:
-
-## Citation
-
-If you use this repository, its methods, or experimental results in your research, please cite:
-
-```bibtex
-@misc{Chowdhury2026Microscopy,
-  author = {Chowdhury, Koushik},
-  title = {Microscopy Marker Evaluation},
-  year = {2026},
-  howpublished = {GitHub},
-  url = {https://github.com/chykoushik/microscopy-marker-evaluation}
-}
-```
-
-Retain the existing LICENSE and ATTRIBUTION.md. Do not modify any other files.
-
-Commit and push using the commit message "Add citation information".
