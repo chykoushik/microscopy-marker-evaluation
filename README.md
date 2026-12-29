@@ -48,7 +48,7 @@ Clean and corrupted comparisons include augmented conventional models, channel w
 
 ## Data sources and rights
 
-The TNBC measurements derive from [Boyd et al. widefield microscopy](https://zenodo.org/records/2677923) and the [processed CellH5 collection](https://github.com/jcboyd/multi-cell-line/tree/3933b62281e27d1de55961fa40f98dbce40c70c4). NF-κB data come from [Sero et al.](https://doi.org/10.15252/msb.20145644) via [Image Data Resource IDR0019](https://idr.openmicroscopy.org/study/idr0019/).
+The TNBC experiments used processed CellH5 files from [Boyd et al.'s original multi-cell-line repository](https://github.com/jcboyd/multi-cell-line/tree/3933b62281e27d1de55961fa40f98dbce40c70c4). The associated [Boyd et al. Zenodo archive](https://zenodo.org/records/2677923) contains the original widefield images in `Widefield.zip`. We did not download the archive or use it directly in these experiments. NF-κB data come from [Sero et al.](https://doi.org/10.15252/msb.20145644) via [Image Data Resource IDR0019](https://idr.openmicroscopy.org/study/idr0019/).
 
 The raw sources are attributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Separate rights for processed features, supplied implementations, weights and prediction archives remain unverified. [LICENSE](LICENSE) records the software rights notice and grants no public software licence. See [ATTRIBUTION.md](ATTRIBUTION.md) for provenance and reuse conditions. Restricted microscopy panels, raw data, individual records and fitted weights remain outside version control.
 
